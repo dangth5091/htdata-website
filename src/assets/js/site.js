@@ -139,6 +139,42 @@
     z.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(z); } });
   });
 
+  /* ── Slider hero trang chủ ────────────────────────── */
+  $$('[data-hero-slider]').forEach(function (g) {
+    /* Luôn tự chạy (4 giây). Chỉ tạm dừng khi người dùng đang thao tác bằng bàn phím trong slider.
+       Bật "giảm chuyển động" thì vẫn chuyển ảnh nhưng không có hiệu ứng mờ (CSS tắt transition). */
+    var slides = $$('.hs-slide', g), dots = $$('.hs-dot', g), idx = 0, timer = null, paused = false;
+    function go(i) {
+      idx = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) {
+        s.classList.toggle('is-on', k === idx);
+        if (k === idx) s.removeAttribute('aria-hidden'); else s.setAttribute('aria-hidden', 'true');
+        $$('a', s).forEach(function (a) { a.tabIndex = k === idx ? 0 : -1; });
+      });
+      dots.forEach(function (d, k) { d.classList.toggle('is-on', k === idx); });
+    }
+    function play() { stop(); if (!paused) timer = setInterval(function () { go(idx + 1); }, 4000); }
+    function stop() { if (timer) clearInterval(timer); timer = null; }
+    function user(i) { go(i); play(); }
+    $('.g-prev', g).addEventListener('click', function () { user(idx - 1); });
+    $('.g-next', g).addEventListener('click', function () { user(idx + 1); });
+    dots.forEach(function (d, k) { d.addEventListener('click', function () { user(k); }); });
+    g.addEventListener('focusin', function (e) {
+      if (e.target.matches && e.target.matches(':focus-visible')) { paused = true; stop(); }
+    });
+    g.addEventListener('focusout', function () { if (paused) { paused = false; play(); } });
+    var x0 = null;
+    g.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    g.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0;
+      if (Math.abs(dx) > 40) user(idx + (dx < 0 ? 1 : -1));
+      x0 = null;
+    });
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else play(); });
+    go(0); play();
+  });
+
   /* ── Thư viện ảnh case study ─────────────────────── */
   $$('[data-gallery]').forEach(function (g) {
     var slides = $$('.g-slide', g), thumbs = $$('.g-thumb', g), idx = 0;

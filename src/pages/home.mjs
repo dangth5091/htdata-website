@@ -1,3 +1,4 @@
+import { hasImg, heroSlider } from '../lib.mjs';
 import { section, bulletCards, projectCards, navyBlock, steps, cta, callBtn, statStrip, img, btns, v } from '../lib.mjs';
 import { projects, ifProjects } from '../data/site.mjs';
 
@@ -11,7 +12,11 @@ const hero = `
       ...ifProjects([{ text: 'Dự án đã thực hiện', href: '/du-an/', primary: false, lg: true }], []),
     ])}
   </div>
-  ${img('home-hero', 'Khối hồ sơ đang được chỉnh lý, xếp theo từng lô tại kho của đơn vị', '4-3', 'framed eager')}
+  ${heroSlider([
+    { img: 'home-hero', alt: 'Khối hồ sơ đang được chỉnh lý, xếp theo từng lô tại kho của đơn vị' },
+    { img: 'khen-thuong-giay-khen', alt: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa tặng Công ty TNHH HT DATA', cap: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa', href: '/ve-ht-data/#khen-thuong' },
+    { img: 'khen-thuong-hoi-nghi', alt: 'Trao giấy khen tại Hội nghị tổng kết 100 ngày hành động của phường Phú Thọ Hòa', cap: 'Trao giấy khen tại hội nghị tổng kết, 12/2026', href: '/ve-ht-data/#khen-thuong' },
+  ])}
 </div></section>`;
 
 // TẠM ẨN dải số liệu dưới hero. Đổi thành true để hiện lại; nền các khối bên dưới tự đảo theo.
@@ -40,6 +45,11 @@ const services = section({
   ]),
 });
 
+// Dòng ghi nhận khen thưởng — chi tiết và ảnh ở trang Giới thiệu (#khen-thuong).
+const awardNote = hasImg('khen-thuong-giay-khen')
+  ? `<div class="award-note"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span><p><b>Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa</b> vì thành tích xuất sắc trong 100 ngày hành động xử lý các điểm nghẽn về chuyển đổi số trong hệ thống chính trị (12/2026).</p><a class="more" href="/ve-ht-data/#khen-thuong">Xem giấy khen →</a></div>`
+  : '';
+
 const audiences = section({
   tone: t(''),
   title: 'Cơ quan HT DATA phục vụ',
@@ -52,7 +62,7 @@ const audiences = section({
       { t: 'Cơ quan, đơn vị khác', href: ifProjects('/du-an/?nhom=co-quan-khac'), cta: 'Xem các dự án khác →', items: ['Ban quản lý dự án, đơn vị sự nghiệp công lập', 'Cơ quan chuyên môn, tổ chức ngành dọc tại địa phương', 'Khảo sát để lựa chọn dịch vụ và phần mềm phù hợp'] },
     ],
     { cols: 4, size: 'md', whole: false, cta: 'Xem dự án liên quan →' },
-  ),
+  ) + awardNote,
 });
 
 const work = ifProjects(section({

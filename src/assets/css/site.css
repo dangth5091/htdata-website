@@ -264,6 +264,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .r-16-10 { aspect-ratio: 16 / 10; }
 .r-16-9 { aspect-ratio: 16 / 9; }
 .r-16-8 { aspect-ratio: 16 / 8; }
+.r-3-2 { aspect-ratio: 3 / 2; }
 .ph { width: 100%; height: 100%; display: grid; place-items: center; align-content: center; gap: 10px; padding: 18px; text-align: center; color: #7d8798; font-size: 13px; line-height: 19px;
   background: repeating-linear-gradient(135deg, #eaeff6 0 12px, #e4eaf3 12px 24px); }
 .ph svg { opacity: .55; }
@@ -381,6 +382,36 @@ a.prow:hover { border-color: var(--blue); box-shadow: 0 12px 30px rgba(31,95,208
 .icard { padding: 0; overflow: hidden; }
 .icard .media { border-radius: 0; }
 .icard .icard-b { padding: 22px 24px; }
+
+/* Khen thưởng (trang Giới thiệu + dòng ghi nhận trang chủ) */
+.award { margin: 0; }
+.award-ref { font-size: 13.5px; line-height: 21px; color: var(--muted-2); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--hair); }
+.award-note { display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 16px 20px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.award-note .ic { flex: none; width: 40px; height: 40px; border-radius: 9px; background: #f7f9fd; border: 1px solid var(--line); display: grid; place-items: center; }
+.award-note p { flex: 1; font-size: 14.5px; line-height: 23px; color: var(--muted); }
+.award-note p b { color: var(--text); font-weight: 600; }
+.award-note .more { flex: none; font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+@media (max-width: 1023.98px) {
+  .card.award { padding: 0; }
+  .award .icard-b { padding: 18px; }
+  .award-note { flex-wrap: wrap; align-items: flex-start; padding: 16px; }
+  .award-note p { flex-basis: calc(100% - 54px); }
+  .award-note .more { margin-left: 54px; }
+}
+
+/* Slider hero trang chủ */
+.hero-slider .hs-slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity .6s ease, visibility 0s linear .6s; }
+.hero-slider .hs-slide.is-on { opacity: 1; visibility: visible; transition: opacity .6s ease; }
+.hero-slider .hs-slide .media { border-radius: 0; height: 100%; aspect-ratio: auto; }
+.hero-slider .g-nav { width: 38px; height: 38px; opacity: 0; transition: opacity .2s; }
+.hero-slider:hover .g-nav, .hero-slider:focus-within .g-nav { opacity: 1; }
+.hero-slider .g-prev { left: 12px; } .hero-slider .g-next { right: 12px; }
+.hs-cap { position: absolute; left: 12px; bottom: 12px; max-width: calc(100% - 110px); background: rgba(255,255,255,0.94); color: var(--ink); font-size: 13px; line-height: 18px; font-weight: 600; padding: 7px 11px; border-radius: 8px; z-index: 2; }
+a.hs-cap:hover { color: var(--blue); text-decoration: none; }
+.hs-dots { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; padding: 7px 9px; border-radius: 999px; background: rgba(16,42,76,0.55); z-index: 2; }
+.hs-dot { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 50%; background: rgba(255,255,255,0.55); cursor: pointer; }
+.hs-dot.is-on { background: #fff; }
+@media (hover: none) { .hero-slider .g-nav { display: none; } }
 
 /* Thư viện ảnh */
 .gallery-main { position: relative; }

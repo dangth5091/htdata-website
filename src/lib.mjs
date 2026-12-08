@@ -199,6 +199,27 @@ export const projectRows = (list) => `
     })
     .join('')}<p class="empty" hidden data-empty>Chưa có dự án công bố trong nhóm này. <a href="/du-an/">Xem toàn bộ dự án</a> hoặc <a href="/lien-he/">liên hệ HT DATA</a> để nhận dự án tham chiếu tương tự.</p></div>`;
 
+/**
+ * Slider ảnh hero trang chủ (4:3). Chỉ lấy các ảnh có file; còn 1 ảnh thì hiện như ảnh tĩnh.
+ * Tự chuyển sau 4 giây; chỉ tạm dừng khi đang thao tác bằng bàn phím trong slider.
+ */
+export function heroSlider(slides) {
+  const list = slides.filter((s) => hasImg(s.img));
+  if (!list.length) return '';
+  if (list.length === 1) return img(list[0].img, list[0].alt, '4-3', 'framed eager');
+  return `<div class="hero-slider media r-4-3 framed" data-hero-slider role="region" aria-roledescription="carousel" aria-label="Hình ảnh HT DATA">
+    ${list
+      .map((s, i) => {
+        const cap = s.cap ? (s.href ? `<a class="hs-cap" href="${s.href}">${s.cap} →</a>` : `<span class="hs-cap">${s.cap}</span>`) : '';
+        return `<div class="hs-slide${i === 0 ? ' is-on' : ''}" role="group" aria-roledescription="slide" aria-label="${i + 1} / ${list.length}"${i ? ' aria-hidden="true"' : ''}>${img(s.img, s.alt, '4-3', i === 0 ? 'eager' : '')}${cap}</div>`;
+      })
+      .join('')}
+    <button class="g-nav g-prev" type="button" aria-label="Ảnh trước">${icon.left()}</button>
+    <button class="g-nav g-next" type="button" aria-label="Ảnh sau">${icon.right()}</button>
+    <div class="hs-dots">${list.map((_, i) => `<button type="button" class="hs-dot${i === 0 ? ' is-on' : ''}" aria-label="Xem ảnh ${i + 1}"></button>`).join('')}</div>
+  </div>`;
+}
+
 /** Thư viện ảnh (case study). */
 export const gallery = (prefix, slides) => `
   <div class="gallery" data-gallery>

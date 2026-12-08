@@ -27,13 +27,14 @@ Vị trí nào **chưa có file ảnh thì được ẩn hẳn** (phần đầu 
 
 | Mã ảnh | Vị trí |
 |---|---|
-| `home-hero` | Ảnh lớn trang chủ (4:3) |
+| `home-hero` | Ảnh lớn trang chủ (4:3) — ảnh đầu của slider hero, cùng `khen-thuong-giay-khen`, `khen-thuong-hoi-nghi` (`heroSlider` trong `home.mjs`) |
 | `du-an-1` … `du-an-4` | Ảnh thẻ dự án |
 | `dv-chinh-ly`, `dv-so-hoa`, `dv-luu-tru`, `dv-csdl` | Ảnh đầu trang 4 dịch vụ (4:3) |
 | `pm-so-hoa`, `pm-tra-cuu`, `pm-kho`, `pm-muon-tra` | Ảnh giao diện 4 phần mềm (16:9) |
 | `cs1-hero`, `cs2-hero` | Ảnh đầu trang 2 case study |
 | `cs1-g-1` … `cs1-g-6`, `cs2-g-1` … `cs2-g-6` | Thư viện ảnh case study |
 | `about-kho`, `about-scan`, `about-chinh-ly` | Cơ sở vận hành, trang Giới thiệu |
+| `khen-thuong-giay-khen`, `khen-thuong-hoi-nghi` | Khối "Khen thưởng" trang Giới thiệu (3:2, bấm để phóng to). Có `khen-thuong-giay-khen` thì trang chủ hiện thêm dòng ghi nhận dưới "Cơ quan HT DATA phục vụ" |
 
 ## Trước khi lên sóng chính thức
 

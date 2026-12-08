@@ -1,4 +1,4 @@
-import { section, cards, listCards, imageCards, dots, cta, v } from '../lib.mjs';
+import { section, cards, listCards, imageCards, dots, cta, img, v } from '../lib.mjs';
 import { ifProjects } from '../data/site.mjs';
 
 // Khi ẩn khối "Khối lượng đã thực hiện", đảo nền các section phía sau để giữ nhịp trắng / xám.
@@ -7,6 +7,12 @@ const after = (tone) => ifProjects(tone, tone === 'soft' ? '' : 'soft');
 const panel = (items) => `<div class="card">${dots(items, 'two')}</div>`;
 
 const cells = (rows) => `<div class="cells">${rows.map(([k, val]) => `<div><p class="label">${k}</p><p class="v">${val}</p></div>`).join('')}</div>`;
+
+// Khen thưởng: ảnh bấm để phóng to + tiêu đề, mô tả, căn cứ (số quyết định).
+const awardCards = (items) =>
+  `<div class="grid gap-18" style="--cols:2">${items
+    .map((it) => `<figure class="card icard award">${it.img ? `<div class="zoomable">${img(it.img, it.alt, '3-2')}</div>` : ''}<figcaption class="icard-b"><p class="card-t">${it.t}</p><p class="card-d">${it.d}</p>${it.ref ? `<p class="award-ref">${it.ref}</p>` : ''}</figcaption></figure>`)
+    .join('')}</div>`;
 
 const statCards = (rows) =>
   `<div class="grid" style="--cols:4">${rows.map(([n, l]) => `<div class="card"><p class="stat-num">${n}</p><p class="stat-lbl" style="font-size:14px;line-height:22px;margin-top:8px">${l}</p></div>`).join('')}</div>`;
@@ -144,8 +150,27 @@ export default {
         { cols: 4 },
       ),
     }),
+    section({
+      tone: after(''),
+      id: 'khen-thuong',
+      title: 'Khen thưởng',
+      body: awardCards([
+        {
+          img: 'khen-thuong-giay-khen',
+          alt: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa tặng Công ty TNHH HT DATA',
+          t: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa',
+          d: 'Tặng Công ty TNHH HT DATA vì có thành tích xuất sắc trong công tác thực hiện 100 ngày hành động xử lý các điểm nghẽn về chuyển đổi số trong hệ thống chính trị và các cơ quan Đảng phường Phú Thọ Hòa.',
+        },
+        {
+          img: 'khen-thuong-hoi-nghi',
+          alt: 'Trao giấy khen tại Hội nghị tổng kết 100 ngày hành động của phường Phú Thọ Hòa',
+          t: 'Trao giấy khen tại hội nghị tổng kết',
+          d: 'Giấy khen được trao tại Hội nghị tổng kết 100 ngày hành động xử lý các điểm nghẽn về chuyển đổi số do Đảng ủy phường Phú Thọ Hòa tổ chức, tháng 12/2026.',
+        },
+      ]),
+    }),
     cta({
-      tone: ifProjects('white', ''),
+      tone: ifProjects('', 'white'),
       title: 'Trao đổi về nhu cầu của đơn vị',
       text: 'Cung cấp loại hồ sơ, khối lượng dự kiến và yêu cầu triển khai để HT DATA đề xuất phương án phù hợp.',
       buttons: [{ text: 'Liên hệ tư vấn', href: '/lien-he/', lg: true }],
