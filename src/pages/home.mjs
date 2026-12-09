@@ -47,7 +47,7 @@ const services = section({
 
 // Dòng ghi nhận khen thưởng — chi tiết và ảnh ở trang Giới thiệu (#khen-thuong).
 const awardNote = hasImg('khen-thuong-giay-khen')
-  ? `<div class="award-note"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span><p><b>Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa</b> vì thành tích xuất sắc trong 100 ngày hành động xử lý các điểm nghẽn về chuyển đổi số trong hệ thống chính trị (12/2026).</p><a class="more" href="/ve-ht-data/#khen-thuong">Xem giấy khen →</a></div>`
+  ? `<div class="award-note"><span class="ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1f5fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/></svg></span><p><b>Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa</b><br>Có thành tích xuất sắc trong 100 ngày hành động xử lý các điểm nghẽn về chuyển đổi số trong hệ thống chính trị (12/2026).</p><a class="more" href="/ve-ht-data/#khen-thuong">Xem giấy khen →</a></div>`
   : '';
 
 const audiences = section({
