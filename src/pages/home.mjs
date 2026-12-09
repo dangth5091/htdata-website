@@ -13,9 +13,9 @@ const hero = `
     ])}
   </div>
   ${heroSlider([
-    { img: 'home-hero', alt: 'Khối hồ sơ đang được chỉnh lý, xếp theo từng lô tại kho của đơn vị' },
-    { img: 'khen-thuong-giay-khen', alt: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa tặng Công ty TNHH HT DATA', cap: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa', href: '/ve-ht-data/#khen-thuong' },
     { img: 'khen-thuong-hoi-nghi', alt: 'Trao giấy khen tại Hội nghị tổng kết 100 ngày hành động của phường Phú Thọ Hòa', cap: 'Trao giấy khen tại hội nghị tổng kết, 12/2026', href: '/ve-ht-data/#khen-thuong' },
+    { img: 'khen-thuong-giay-khen', alt: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa tặng Công ty TNHH HT DATA', cap: 'Giấy khen của Chủ tịch UBND phường Phú Thọ Hòa', href: '/ve-ht-data/#khen-thuong' },
+    { img: 'home-hero', alt: 'Khối hồ sơ đang được chỉnh lý, xếp theo từng lô tại kho của đơn vị' },
   ])}
 </div></section>`;
 
